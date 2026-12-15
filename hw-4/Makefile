@@ -2,7 +2,7 @@
 
 PYTHON := venv/bin/python3
 
-.PHONY: venv install_requirements run clear
+.PHONY: venv install_requirements run test clear
 
 venv: $(PYTHON)
 
@@ -14,6 +14,9 @@ install_requirements: venv
 
 run: install_requirements
 	$(PYTHON) server.py
+
+test: install_requirements
+	$(PYTHON) -m pytest -v test_controllers.py
 
 clear:
 	rm -rf venv
