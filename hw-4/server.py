@@ -33,7 +33,7 @@ def runner():
     return jsonify({"sum": result})
 
 
-def get_port():
+def get_port() -> int:
     config = dotenv_values(Path(__file__).with_name(".env"))
     return int(config.get("PORT") or 5000)
 

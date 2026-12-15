@@ -1,3 +1,5 @@
+from typing import Optional
+
 import pytest
 
 from controllers import operation
@@ -13,5 +15,5 @@ from controllers import operation
         (1, None, None),
     ],
 )
-def test_operation(a, b, expected):
+def test_operation(a: Optional[int], b: Optional[int], expected: Optional[int]) -> None:
     assert operation(a, b) == expected
