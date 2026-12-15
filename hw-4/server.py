@@ -1,7 +1,7 @@
 from pathlib import Path
 
 from dotenv import dotenv_values
-from flask import Flask, jsonify
+from flask import Flask, jsonify, request
 
 app = Flask(__name__)
 
@@ -19,6 +19,15 @@ def author():
         "age": 21,
     }
     return jsonify(author_info)
+
+
+@app.route("/sum")
+def runner():
+    a = request.args.get("a", type=int)
+    b = request.args.get("b", type=int)
+    if a is None or b is None:
+        return jsonify({"error": "a and b must be integers"}), 400
+    return jsonify({"sum": a + b})
 
 
 def get_port():
