@@ -1,3 +1,6 @@
+from pathlib import Path
+
+from dotenv import dotenv_values
 from flask import Flask, jsonify
 
 app = Flask(__name__)
@@ -18,5 +21,10 @@ def author():
     return jsonify(author_info)
 
 
+def get_port():
+    config = dotenv_values(Path(__file__).with_name(".env"))
+    return int(config.get("PORT") or 5000)
+
+
 if __name__ == "__main__":
-    app.run(debug=True, port=5000)
+    app.run(debug=True, port=get_port())
