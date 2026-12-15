@@ -3,6 +3,8 @@ from pathlib import Path
 from dotenv import dotenv_values
 from flask import Flask, jsonify, request
 
+from controllers import operation
+
 app = Flask(__name__)
 
 
@@ -25,9 +27,10 @@ def author():
 def runner():
     a = request.args.get("a", type=int)
     b = request.args.get("b", type=int)
-    if a is None or b is None:
+    result = operation(a, b)
+    if result is None:
         return jsonify({"error": "a and b must be integers"}), 400
-    return jsonify({"sum": a + b})
+    return jsonify({"sum": result})
 
 
 def get_port():
